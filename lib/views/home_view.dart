@@ -25,7 +25,6 @@ import '../services/shared_prefs_helper.dart';
 import '../view_models/home_view_model.dart';
 import '../view_models/profile_view_model.dart';
 import '../widgets/turf_card.dart';
-import '../widgets/diwali_turf_animation.dart';
 import '../widgets/turf_skeleton.dart';
 import 'ChatbotView.dart';
 import 'notification_view.dart';
@@ -76,12 +75,13 @@ class _HomeViewState extends State<HomeView>
 
     _notificationService = Get.find<NotificationService>();
 
-    _notificationStreamSubscription =
-        _notificationService.onNotificationReceived.listen((notification) {
-      if (mounted) {
-        _notificationService.updateUnreadCount();
-      }
-    });
+    _notificationStreamSubscription = _notificationService
+        .onNotificationReceived
+        .listen((notification) {
+          if (mounted) {
+            _notificationService.updateUnreadCount();
+          }
+        });
 
     _checkForUpdatesInBackground();
 
@@ -97,12 +97,16 @@ class _HomeViewState extends State<HomeView>
     );
     _slideAnimation =
         Tween<Offset>(begin: Offset.zero, end: const Offset(0, -1)).animate(
-      CurvedAnimation(
-          parent: _greetingAnimationController, curve: Curves.easeIn),
-    );
+          CurvedAnimation(
+            parent: _greetingAnimationController,
+            curve: Curves.easeIn,
+          ),
+        );
     _fadeAnimation = Tween<double>(begin: 1, end: 0).animate(
       CurvedAnimation(
-          parent: _greetingAnimationController, curve: Curves.easeOut),
+        parent: _greetingAnimationController,
+        curve: Curves.easeOut,
+      ),
     );
     _greetingAnimationController.forward().then((_) {
       if (mounted) setState(() => _showGreeting = false);
@@ -112,12 +116,11 @@ class _HomeViewState extends State<HomeView>
       vsync: this,
       duration: const Duration(milliseconds: 250),
     );
-    _categoryHeightAnimation = Tween<double>(
-      begin: 125,
-      end: 38,
-    ).animate(
+    _categoryHeightAnimation = Tween<double>(begin: 125, end: 38).animate(
       CurvedAnimation(
-          parent: _categoryAnimationController, curve: Curves.easeInOut),
+        parent: _categoryAnimationController,
+        curve: Curves.easeInOut,
+      ),
     );
 
     _listenToProfileChanges();
@@ -228,7 +231,9 @@ class _HomeViewState extends State<HomeView>
   }
 
   Future<void> _handleClick(
-      String actionId, Future<void> Function() action) async {
+    String actionId,
+    Future<void> Function() action,
+  ) async {
     if (_isDebounced(actionId)) return;
     await action();
   }
@@ -298,8 +303,12 @@ class _HomeViewState extends State<HomeView>
         }
       } catch (e) {
         if (mounted) {
-          Get.snackbar('Error', 'Could not open map: $e',
-              backgroundColor: Colors.red, colorText: Colors.white);
+          Get.snackbar(
+            'Error',
+            'Could not open map: $e',
+            backgroundColor: Colors.red,
+            colorText: Colors.white,
+          );
         }
       }
     });
@@ -341,20 +350,16 @@ class _HomeViewState extends State<HomeView>
       AlertDialog(
         title: const Text('Login Required'),
         content: const Text(
-            'Please login to view your profile and access all features.'),
+          'Please login to view your profile and access all features.',
+        ),
         actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text('Cancel'),
-          ),
+          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
           ElevatedButton(
             onPressed: () {
               Get.back();
               Get.offAllNamed(AppRoutes.login);
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
             child: const Text('Login', style: TextStyle(color: Colors.white)),
           ),
         ],
@@ -397,16 +402,18 @@ class _HomeViewState extends State<HomeView>
                     Container(
                       height: 30,
                       alignment: Alignment.center,
-                      child: Obx(() => Text(
-                            homeVm.isGuestMode.value
-                                ? "Hello Guest! 👋"
-                                : "Hello $_cachedUserName!",
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green,
-                            ),
-                          )),
+                      child: Obx(
+                        () => Text(
+                          homeVm.isGuestMode.value
+                              ? "Hello Guest! 👋"
+                              : "Hello $_cachedUserName!",
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green,
+                          ),
+                        ),
+                      ),
                     ),
                   if (!_showGreeting) _headerSection(context),
                   _searchBar(),
@@ -440,9 +447,7 @@ class _HomeViewState extends State<HomeView>
                     },
                   ),
                   const SizedBox(height: 2),
-                  Expanded(
-                    child: _buildMainContent(),
-                  ),
+                  Expanded(child: _buildMainContent()),
                 ],
               ),
             ),
@@ -496,9 +501,7 @@ class _HomeViewState extends State<HomeView>
                   ),
                 ),
                 const SizedBox(width: 10),
-                const DiwaliFilterBadge(),
                 const Spacer(),
-                const DiwaliFilterLampFirecracker(),
                 const SizedBox(width: 4),
                 SizedBox(
                   width: 105,
@@ -527,19 +530,19 @@ class _HomeViewState extends State<HomeView>
         "name": "Cricket &\n Football",
         "filter": "Football",
         "image1": "assets/sports/human_cricket.png",
-        "colors": [const Color(0xffFF9A9E), const Color(0xffF6416C)]
+        "colors": [const Color(0xffFF9A9E), const Color(0xffF6416C)],
       },
       {
         "name": "Pickleball",
         "filter": "Pickleball",
         "image1": "assets/sports/human_pickle.png",
-        "colors": [const Color(0xff43CEA2), const Color(0xff185A9D)]
+        "colors": [const Color(0xff43CEA2), const Color(0xff185A9D)],
       },
       {
         "name": "Badminton",
         "filter": "Badminton",
         "image1": "assets/sports/human_badminton.png",
-        "colors": [const Color(0xffFDC830), const Color(0xffF37335)]
+        "colors": [const Color(0xffFDC830), const Color(0xffF37335)],
       },
     ];
 
@@ -608,11 +611,6 @@ class _HomeViewState extends State<HomeView>
                               ),
                             ),
                           ),
-                          const Positioned(
-                            right: 1,
-                            bottom: 1,
-                            child: DiwaliFilterLampFirecracker(size: 22),
-                          ),
                         ],
                       ),
                     ),
@@ -672,7 +670,6 @@ class _HomeViewState extends State<HomeView>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const DiwaliFilterLampFirecracker(size: 14),
                       const SizedBox(width: 1),
                       Flexible(
                         child: Text(
@@ -840,9 +837,7 @@ class _HomeViewState extends State<HomeView>
           margin: const EdgeInsets.only(bottom: 4),
           elevation: 0,
           color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           child: ListTile(
             leading: const Icon(Icons.search, color: Colors.green, size: 20),
             title: Text(
@@ -954,10 +949,7 @@ class _HomeViewState extends State<HomeView>
           const SizedBox(height: 8),
           Text(
             'Loading more turfs...',
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey.shade600,
-            ),
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
           ),
         ],
       ),
@@ -994,12 +986,15 @@ class _HomeViewState extends State<HomeView>
               _searchFocusNode.unfocus();
             },
             icon: const Icon(Icons.close, color: Colors.white),
-            label: const Text("Clear Search",
-                style: TextStyle(color: Colors.white)),
+            label: const Text(
+              "Clear Search",
+              style: TextStyle(color: Colors.white),
+            ),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
           ),
         ],
@@ -1034,12 +1029,15 @@ class _HomeViewState extends State<HomeView>
           ElevatedButton.icon(
             onPressed: () => _handleRefresh(),
             icon: const Icon(Icons.refresh, color: Colors.white),
-            label: const Text("Refresh Now",
-                style: TextStyle(color: Colors.white)),
+            label: const Text(
+              "Refresh Now",
+              style: TextStyle(color: Colors.white),
+            ),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
           ),
         ],
@@ -1076,14 +1074,16 @@ class _HomeViewState extends State<HomeView>
                         ],
                       ),
                       child: CircleAvatar(
-                        radius:
-                            MediaQuery.of(context).size.width > 600 ? 26 : 22,
+                        radius: MediaQuery.of(context).size.width > 600
+                            ? 26
+                            : 22,
                         backgroundColor: Colors.grey[200],
                         backgroundImage: (!isGuest && profileImage.isNotEmpty)
                             ? NetworkImage(
-                                '${profileVm.profileImageUrl.value}?v=${profileVm.imageVersion.value}')
+                                '${profileVm.profileImageUrl.value}?v=${profileVm.imageVersion.value}',
+                              )
                             : const AssetImage('assets/images/person_1.png')
-                                as ImageProvider,
+                                  as ImageProvider,
                       ),
                     ),
                   ),
@@ -1112,9 +1112,10 @@ class _HomeViewState extends State<HomeView>
                             SizedBox(
                               height: 20,
                               width: 20,
-                              child: Lottie.asset('assets/lottie/Hand.json',
-                                  errorBuilder: (_, __, ___) =>
-                                      const SizedBox()),
+                              child: Lottie.asset(
+                                'assets/lottie/Hand.json',
+                                errorBuilder: (_, __, ___) => const SizedBox(),
+                              ),
                             ),
                             if (isGuest)
                               // ✅ Chips shrink instead of overflowing on narrow phones
@@ -1128,14 +1129,18 @@ class _HomeViewState extends State<HomeView>
                                       Container(
                                         margin: const EdgeInsets.only(left: 6),
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 3),
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: Colors.grey.shade100,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                           border: Border.all(
-                                              color: Colors.grey.shade300,
-                                              width: 0.6),
+                                            color: Colors.grey.shade300,
+                                            width: 0.6,
+                                          ),
                                         ),
                                         child: Text(
                                           'Guest',
@@ -1151,17 +1156,22 @@ class _HomeViewState extends State<HomeView>
                                           Get.offAllNamed(AppRoutes.login);
                                         },
                                         child: Container(
-                                          margin:
-                                              const EdgeInsets.only(left: 6),
+                                          margin: const EdgeInsets.only(
+                                            left: 6,
+                                          ),
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 8, vertical: 3),
+                                            horizontal: 8,
+                                            vertical: 3,
+                                          ),
                                           decoration: BoxDecoration(
                                             color: Colors.green.shade50,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
                                             border: Border.all(
-                                                color: Colors.green.shade300,
-                                                width: 0.5),
+                                              color: Colors.green.shade300,
+                                              width: 0.5,
+                                            ),
                                           ),
                                           child: Text(
                                             'Login',
@@ -1183,16 +1193,19 @@ class _HomeViewState extends State<HomeView>
                           onTap: _openLocationInMap,
                           child: Row(
                             children: [
-                              Icon(Icons.location_on,
-                                  size: 14, color: Colors.green.shade600),
+                              Icon(
+                                Icons.location_on,
+                                size: 14,
+                                color: Colors.green.shade600,
+                              ),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Obx(
                                   () => Text(
                                     homeVm.currentLocationName.value.isEmpty
                                         ? (homeVm.isLocationLoading.value
-                                            ? "Fetching location..."
-                                            : "Location unavailable")
+                                              ? "Fetching location..."
+                                              : "Location unavailable")
                                         : homeVm.currentLocationName.value,
                                     style: TextStyle(
                                       fontSize: 12,
@@ -1223,32 +1236,36 @@ class _HomeViewState extends State<HomeView>
                 ],
               ),
             ),
-            Obx(() => Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.grey.shade200, width: 1),
-                  ),
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    icon: homeVm.isRefreshing.value
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.green,
-                            ),
-                          )
-                        : const Icon(Icons.refresh,
-                            color: Colors.green, size: 22),
-                    onPressed:
-                        homeVm.isRefreshing.value ? null : _handleRefresh,
-                    tooltip: 'Refresh',
-                  ),
-                )),
+            Obx(
+              () => Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade100,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.grey.shade200, width: 1),
+                ),
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  icon: homeVm.isRefreshing.value
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.green,
+                          ),
+                        )
+                      : const Icon(
+                          Icons.refresh,
+                          color: Colors.green,
+                          size: 22,
+                        ),
+                  onPressed: homeVm.isRefreshing.value ? null : _handleRefresh,
+                  tooltip: 'Refresh',
+                ),
+              ),
+            ),
             const SizedBox(width: 8),
             Obx(() {
               final count = _notificationService.unreadCount.value;
@@ -1265,8 +1282,11 @@ class _HomeViewState extends State<HomeView>
                     ),
                     child: IconButton(
                       padding: EdgeInsets.zero,
-                      icon: const Icon(Icons.notifications_outlined,
-                          color: Colors.green, size: 22),
+                      icon: const Icon(
+                        Icons.notifications_outlined,
+                        color: Colors.green,
+                        size: 22,
+                      ),
                       onPressed: () async {
                         await Get.to(() => NotificationScreen());
                         _notificationService.updateUnreadCount();

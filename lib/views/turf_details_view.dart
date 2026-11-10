@@ -6,8 +6,6 @@
 import 'package:book_your_turf/widgets/sports_amentites.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../widgets/diwali_turf_animation.dart';
-import '../widgets/diwali_offer_badge.dart';
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -311,14 +309,6 @@ class _TurfDetailsViewState extends State<TurfDetailsView> {
     final minSlotsDisplayText = turf.getMinSlotsDisplayText();
 
     // ✅ Get discount label from API
-    String discountLabel = turf.bestDiscountLabel ?? '';
-    String discountMainLabel = discountLabel;
-    String discountExtraLabel = '';
-    if (discountLabel.contains('+')) {
-      final splitAt = discountLabel.indexOf('+');
-      discountMainLabel = discountLabel.substring(0, splitAt).trim();
-      discountExtraLabel = discountLabel.substring(splitAt + 1).trim();
-    }
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -555,16 +545,6 @@ class _TurfDetailsViewState extends State<TurfDetailsView> {
                                 ),
 
                               const SizedBox(width: 8),
-
-                              // Same premium animated offer used on turf cards.
-                              if (discountLabel.isNotEmpty)
-                                Flexible(
-                                  child: DiwaliOfferBadge(
-                                    mainLabel: discountMainLabel,
-                                    extraLabel: discountExtraLabel,
-                                    isSmallScreen: screenWidth < 380,
-                                  ),
-                                ),
                             ],
                           ),
                           const SizedBox(height: 8),
@@ -980,12 +960,6 @@ class _TurfDetailsViewState extends State<TurfDetailsView> {
                 ),
               ),
             ],
-          ),
-          Positioned.fill(
-            child: DiwaliBottomRocketOverlay(
-              bottomClearance: MediaQuery.paddingOf(context).bottom + 72,
-              displayDuration: const Duration(seconds: 10),
-            ),
           ),
         ],
       ),

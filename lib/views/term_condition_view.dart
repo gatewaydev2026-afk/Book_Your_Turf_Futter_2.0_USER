@@ -119,15 +119,6 @@ class TermConditionView extends StatelessWidget {
                       bodyFontSize,
                     ),
                     _buildSection(
-                      "Diwali Discount Offer",
-                      [
-                        "The Diwali discount offer is valid only from November 1 to November 10.",
-                        "The offer discount is applicable only to eligible turf bookings made during the offer period.",
-                      ],
-                      sectionTitleFontSize,
-                      bodyFontSize,
-                    ),
-                    _buildSection(
                       "Cancellation & Refund",
                       [
                         "Cancellation is NOT allowed for bookings made within 6 hours of the slot start time (instant bookings).",

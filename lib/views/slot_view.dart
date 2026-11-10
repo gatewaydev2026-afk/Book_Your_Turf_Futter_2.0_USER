@@ -2,7 +2,6 @@
 // ✅ Meta: slot_view event (screen visit count)
 
 import 'package:flutter/material.dart';
-import '../widgets/diwali_turf_animation.dart';
 import 'package:get/get.dart';
 import '../models/slot_model.dart';
 import '../models/turf_model.dart';
@@ -421,12 +420,6 @@ class _SlotViewState extends State<SlotView> {
                 ),
                 _buildBottomBar(context, vm, turf, width, isGuest),
               ],
-            ),
-            Positioned.fill(
-              child: DiwaliBottomRocketOverlay(
-                bottomClearance: MediaQuery.paddingOf(context).bottom + 72,
-                displayDuration: const Duration(seconds: 10),
-              ),
             ),
           ],
         ),

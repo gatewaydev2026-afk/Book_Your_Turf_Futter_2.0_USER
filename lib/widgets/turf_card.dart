@@ -2,15 +2,13 @@
 // ✅ FIX (Sep 2026): No more "RenderFlex overflowed" on small phones –
 //    the image takes the space left in the grid cell, text keeps its size.
 
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'dart:math' as math;
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../models/turf_model.dart';
 import '../view_models/home_view_model.dart';
 import '../routes/app_routes.dart';
-import 'diwali_turf_animation.dart';
 
 class TurfCard extends StatefulWidget {
   final TurfModel turf;
@@ -45,21 +43,6 @@ class _TurfCardState extends State<TurfCard> {
       (t) => t.id == widget.turf.id,
       orElse: () => widget.turf,
     );
-
-    String discountLabel = latestTurf.bestDiscountLabel ?? '';
-
-    // ✅ Split label at "+"
-    String mainLabel = discountLabel;
-    String extraLabel = '';
-    if (discountLabel.contains('+')) {
-      final idx = discountLabel.indexOf('+');
-      mainLabel = discountLabel.substring(0, idx).trim();
-      extraLabel = discountLabel.substring(idx + 1).trim();
-      if (mainLabel.isEmpty) {
-        mainLabel = extraLabel;
-        extraLabel = '';
-      }
-    }
 
     final screenWidth = MediaQuery.of(context).size.width;
     final isSmallScreen = screenWidth < 360;
@@ -192,27 +175,6 @@ class _TurfCardState extends State<TurfCard> {
                             child: const Icon(Icons.sports_soccer, size: 30),
                           ),
 
-                    // Subtle bottom scrim for badge legibility
-                    if (mainLabel.isNotEmpty)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        height: 46,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.black.withOpacity(0.0),
-                                Colors.black.withOpacity(0.28),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-
                     // ✅ CHANGED: Verified badge replaced with image overlay
                     // Now shows an image icon in the top-right position
                     Positioned(
@@ -240,13 +202,6 @@ class _TurfCardState extends State<TurfCard> {
                             color: Colors.grey.shade400,
                           ),
                         ),
-                      ),
-                    ),
-
-                    // Premium animated Diwali frame; it never handles taps.
-                    Positioned.fill(
-                      child: DiwaliTurfCardDecoration(
-                        variant: latestTurf.id.hashCode.abs() % 4,
                       ),
                     ),
 
@@ -278,19 +233,6 @@ class _TurfCardState extends State<TurfCard> {
                               size: 16,
                             ),
                           ),
-                        ),
-                      ),
-
-                    // Discount badge
-                    if (mainLabel.isNotEmpty)
-                      Positioned(
-                        left: 8,
-                        bottom: 8,
-                        right: 8,
-                        child: _DiscountBadge(
-                          mainLabel: mainLabel,
-                          extraLabel: extraLabel,
-                          isSmallScreen: isSmallScreen,
                         ),
                       ),
 
@@ -507,7 +449,6 @@ class _TurfCardState extends State<TurfCard> {
 }
 
 // ── Discount Badge Widget ──────────────────────────────────────────────
-// Animated premium Diwali tag displayed in the card's existing offer position.
 class _DiscountBadge extends StatefulWidget {
   final String mainLabel;
   final String extraLabel;
@@ -634,7 +575,7 @@ class _DiscountBadgeState extends State<_DiscountBadge>
                                     const SizedBox(width: 4),
                                     Flexible(
                                       child: Text(
-                                        'DIWALI • $label',
+                                        label,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(

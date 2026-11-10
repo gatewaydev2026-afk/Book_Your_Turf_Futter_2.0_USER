@@ -18,12 +18,6 @@ import 'dart:ui' as ui;
 
 import '../routes/app_routes.dart';
 import '../services/meta_events_service.dart';
-import '../widgets/diwali_turf_animation.dart';
-import '../widgets/launch_offer_overlay.dart';
-
-// Process-memory flag: navigating between tabs/pages does not repeat the ad,
-// while a genuine app close/relaunch starts a new process and shows it again.
-bool _hasShownLaunchOfferThisProcess = false;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -36,7 +30,6 @@ class _MainPageState extends State<MainPage> {
   final MainPageViewModel controller = Get.find<MainPageViewModel>();
   final RxSet<int> _loadedTabs = <int>{}.obs;
   bool _initialized = false;
-  bool _showLaunchOffer = false;
 
   final List<Widget> screens = [
     const HomeView(),
@@ -49,10 +42,6 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
-    if (!_hasShownLaunchOfferThisProcess) {
-      _hasShownLaunchOfferThisProcess = true;
-      _showLaunchOffer = true;
-    }
     // ✅ Any tab change (tap or controller.changeTab) loads that tab's data
     _tabWorker = ever<int>(controller.currentIndex, (i) {
       if (mounted) _loadTabData(i);
@@ -82,12 +71,6 @@ class _MainPageState extends State<MainPage> {
                 children: screens,
               ),
             ),
-            Positioned.fill(
-              child: DiwaliBottomRocketOverlay(
-                bottomClearance: MediaQuery.paddingOf(context).bottom + 72,
-                displayDuration: const Duration(seconds: 15),
-              ),
-            ),
             // ✅ Bottom Navigation Bar on top with glass effect
             Positioned(
               bottom: 0,
@@ -95,15 +78,6 @@ class _MainPageState extends State<MainPage> {
               right: 0,
               child: _buildGlassNavigationBar(),
             ),
-            if (_showLaunchOffer)
-              Positioned.fill(
-                child: LaunchOfferOverlay(
-                  onDismissed: () {
-                    if (!mounted) return;
-                    setState(() => _showLaunchOffer = false);
-                  },
-                ),
-              ),
           ],
         ),
         extendBody: true,
@@ -149,7 +123,6 @@ class _MainPageState extends State<MainPage> {
           borderRadius: BorderRadius.circular(35),
           child: BackdropFilter(
             // A smaller blur preserves the glass look without re-blurring the
-            // moving full-screen fireworks at a very high GPU cost.
             filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
             child: Container(
               decoration: BoxDecoration(
